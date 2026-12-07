@@ -1,0 +1,48 @@
+{
+  "name": "smokeping-prober",
+  "description": "Prometheus-style smokeping prober: sends ICMP/UDP pings to targets and records latency in Prometheus histogram metrics. Scraped at http://<ip>:9374/metrics. Edit the config file at /mnt/cache/appdata/smokeping-prober/smokeping_prober.yml to set your ping targets.",
+  "category": [ "Monitoring" ],
+  "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/prometheus.png",
+  "project": "https://github.com/SuperQ/smokeping_prober",
+  "readme_url": "https://github.com/SuperQ/smokeping_prober/blob/master/README.md",
+  "support": "https://github.com/SuperQ/smokeping_prober/issues",
+  "repo": "quay.io/superq/smokeping-prober",
+  "registry": "https://quay.io/repository/superq/smokeping-prober",
+  "architecture": [ "amd64", "arm64" ],
+  "network": "bridge",
+  "custom_ip": "",
+  "privileged": false,
+  "default_shell": "",
+  "no_autoupdate": false,
+  "extra_parameters": "--restart=unless-stopped --cap-add=NET_RAW",
+  "post_parameters": "--config.file=/etc/smokeping-prober/smokeping-prober.yml",
+  "web_ui_url": "http://[IP]:[PORT:9374]/metrics",
+  "paths": [
+    {
+      "name": "Config",
+      "host": "/mnt/cache/appdata/smokeping-prober",
+      "container": "/etc/smokeping-prober",
+      "mode": "rw",
+      "description": "Configuration directory containing smokeping-prober.yml with the ping targets (reloaded on SIGHUP or POST to /-/reload)"
+    }
+  ],
+  "ports": [
+    {
+      "name": "Metrics",
+      "protocol": "tcp",
+      "host": "9374",
+      "container": "9374",
+      "description": "Prometheus metrics endpoint of smokeping-prober"
+    }
+  ],
+  "variables": [
+    {
+      "name": "GOMAXPROCS: GOMAXPROCS",
+      "key": "GOMAXPROCS",
+      "value": "1",
+      "description": "Limits the prober to one CPU, which upstream recommends on multi-CPU systems to reduce cross-CPU switches"
+    }
+  ],
+  "devices": [],
+  "labels": []
+}
