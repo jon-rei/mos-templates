@@ -12,7 +12,7 @@
   "network": "bridge",
   "custom_ip": "",
   "privileged": false,
-  "default_shell": "",
+  "default_shell": "sh",
   "no_autoupdate": false,
   "extra_parameters": "--restart=unless-stopped --user=500:500 --tmpfs /unifi/log:exec,uid=500,gid=500 --tmpfs /unifi/run:exec,uid=500,gid=500 --tmpfs /tmp:exec,uid=500,gid=500",
   "post_parameters": "",

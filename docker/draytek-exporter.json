@@ -12,7 +12,7 @@
   "network": "bridge",
   "custom_ip": "",
   "privileged": false,
-  "default_shell": "",
+  "default_shell": "sh",
   "no_autoupdate": false,
   "extra_parameters": "--restart=unless-stopped",
   "post_parameters": "--target=192.168.0.1",

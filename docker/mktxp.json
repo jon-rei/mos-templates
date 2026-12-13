@@ -12,9 +12,9 @@
   "network": "bridge",
   "custom_ip": "",
   "privileged": false,
-  "default_shell": "",
+  "default_shell": "sh",
   "no_autoupdate": false,
-  "extra_parameters": "--restart=unless-stopped --user=500:500",
+  "extra_parameters": "--restart=unless-stopped",
   "post_parameters": "",
   "web_ui_url": "http://[IP]:[PORT:49090]/metrics",
   "paths": [

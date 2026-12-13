@@ -12,7 +12,7 @@
   "network": "bridge",
   "custom_ip": "",
   "privileged": false,
-  "default_shell": "",
+  "default_shell": "sh",
   "no_autoupdate": false,
   "extra_parameters": "--restart=unless-stopped --cap-add=NET_RAW",
   "post_parameters": "--config.file=/etc/smokeping-prober/smokeping-prober.yml",
